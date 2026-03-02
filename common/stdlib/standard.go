@@ -25,6 +25,7 @@ import (
 	"github.com/google/cel-go/common/functions"
 	"github.com/google/cel-go/common/operators"
 	"github.com/google/cel-go/common/overloads"
+	"github.com/google/cel-go/common/timelite"
 	"github.com/google/cel-go/common/types"
 	"github.com/google/cel-go/common/types/ref"
 	"github.com/google/cel-go/common/types/traits"
@@ -1029,7 +1030,7 @@ func inTimeZone(ts, tz ref.Val) (time.Time, error) {
 	val := string(tz.(types.String))
 	ind := strings.Index(val, ":")
 	if ind == -1 {
-		loc, err := time.LoadLocation(val)
+		loc, err := timelite.LoadLocation(val)
 		if err != nil {
 			return time.Time{}, err
 		}

@@ -22,6 +22,7 @@ import (
 	"time"
 
 	"github.com/google/cel-go/common/overloads"
+	"github.com/google/cel-go/common/timelite"
 	"github.com/google/cel-go/common/types/ref"
 
 	anypb "google.golang.org/protobuf/types/known/anypb"
@@ -285,7 +286,7 @@ func timeZone(tz ref.Val, visitor timestampVisitor) timestampVisitor {
 		val := string(tz.(String))
 		ind := strings.Index(val, ":")
 		if ind == -1 {
-			loc, err := time.LoadLocation(val)
+			loc, err := timelite.LoadLocation(val)
 			if err != nil {
 				return WrapErr(err)
 			}
