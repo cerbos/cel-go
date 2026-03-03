@@ -1,0 +1,10 @@
+*
+
+!/cel/
+!/checker/
+!/common/
+!/interpreter/
+!/parser/
+!/wasm/
+!/go.mod
+!/go.sum

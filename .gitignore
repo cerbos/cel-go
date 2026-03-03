@@ -11,3 +11,7 @@ proto/syntax.pb.go
 *~
 MODULE.bazel.lock
 .ijwb/
+
+server.wasm
+server.wat
+tinygo.js
